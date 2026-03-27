@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+/* ─── Design System: Serene & Premium Clinical ─────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark theme — always on (no light mode for MVP) */
+  --background: #0a0f0d;
+  --background-elevated: #111a16;
+  --background-glass: rgba(17, 26, 22, 0.7);
+  --foreground: #e8ede9;
+  --foreground-muted: #8a9b90;
+  --foreground-dim: #5a6b60;
+
+  /* Accent palette — clinical greens */
+  --accent-primary: #3ecf8e;
+  --accent-primary-muted: rgba(62, 207, 142, 0.15);
+  --accent-warm: #f0b35b;
+  --accent-warm-muted: rgba(240, 179, 91, 0.15);
+
+  /* Severity colors */
+  --severity-info: #60a5fa;
+  --severity-caution: #f0b35b;
+  --severity-warning: #f97316;
+  --severity-critical: #ef4444;
+
+  /* Battery levels */
+  --battery-high: #3ecf8e;
+  --battery-medium: #f0b35b;
+  --battery-low: #f97316;
+  --battery-critical: #ef4444;
+
+  /* Glass effect */
+  --glass-border: rgba(62, 207, 142, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-muted: var(--accent-primary-muted);
+  --color-accent-warm: var(--accent-warm);
+  --color-severity-info: var(--severity-info);
+  --color-severity-caution: var(--severity-caution);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-critical: var(--severity-critical);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ─── Base styles ──────────────────────────────────────────────────────────── */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Serif headings — elegant clinical feel */
+h1, h2, h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Glassmorphism utilities ──────────────────────────────────────────────── */
+
+.glass-card {
+  background: var(--background-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+.glass-card-sm {
+  background: var(--background-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px var(--glass-shadow);
+}
+
+/* ─── Scrollbar styling (dark theme) ───────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--foreground-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-muted);
+}
+
+/* ─── Focus styles ─────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Selection ────────────────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--accent-primary-muted);
+  color: var(--foreground);
 }

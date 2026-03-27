@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Default: deny everything ──────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── User Profile ──────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+
+      // ── Biomarker Uploads (client can create + read; server updates status) ─
+      match /biomarkerUploads/{uploadId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+                      && request.auth.uid == userId
+                      && request.resource.data.userId == userId;
+        allow update: if request.auth != null && request.auth.uid == userId;
+        allow delete: if false;
+      }
+
+      // ── Biomarkers (server-write only via Admin SDK; client reads) ──────────
+      match /biomarkers/{biomarkerId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      // ── Food Logs (client read/write; one doc per day) ──────────────────────
+      match /foodLogs/{date} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+                      && request.auth.uid == userId
+                      && request.resource.data.userId == userId;
+        allow update: if request.auth != null
+                      && request.auth.uid == userId
+                      && request.resource.data.userId == userId;
+        allow delete: if false;
+      }
+
+      // ── Habit Logs (client read/write) ──────────────────────────────────────
+      match /habitLogs/{date} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ── Daily States (server-write only; client reads) ──────────────────────
+      match /dailyStates/{date} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      // ── Safety Evaluations (server-write only; client reads) ────────────────
+      match /safetyEvaluations/{evaluationId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      // ── Symptom Logs (client read/write) ────────────────────────────────────
+      match /symptomLogs/{date} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ── Wearable Syncs (server-write only; client reads) ────────────────────
+      match /wearableSyncs/{syncId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+    }
+  }
+}
